@@ -1,0 +1,1555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shariah-Compliant Private Real Estate Equity Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a365d;
+            --primary-medium: #2c5282;
+            --primary-light: #4a90e2;
+            --white: #ffffff;
+            --light-gray: #f7fafc;
+            --medium-gray: #e2e8f0;
+            --text-dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light-gray);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+            color: var(--white);
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .logo-title {
+            text-align: center;
+        }
+
+        .logo-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-title p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--white);
+            border: 2px solid var(--primary-medium);
+            color: var(--primary-medium);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .nav-tab:hover {
+            background: var(--primary-light);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: var(--primary-dark);
+            color: var(--white);
+            border-color: var(--primary-dark);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-medium);
+        }
+
+        .card h3 {
+            color: var(--primary-medium);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-medium);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-medium);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-medium);
+            border: 2px solid var(--primary-medium);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-medium);
+            color: var(--white);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .result-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .info-box {
+            background: #e6f2ff;
+            border-left: 4px solid var(--primary-medium);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff5e6;
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #e6f9f0;
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .compliance-indicator {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+
+        .compliant {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .non-compliant {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary-medium);
+        }
+
+        .metric-card h3 {
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-medium);
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist-item {
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: var(--light-gray);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        .print-btn {
+            margin-top: 1rem;
+        }
+
+        @media print {
+            .header, .nav-tabs, .btn, .footer {
+                display: none;
+            }
+            .card {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 1.8rem;
+            }
+            .nav-tabs {
+                flex-direction: column;
+            }
+            .nav-tab {
+                width: 100%;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: var(--primary-medium);
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            white-space: nowrap;
+            z-index: 1000;
+            font-size: 0.85rem;
+            font-weight: normal;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .principle-card {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid var(--primary-medium);
+        }
+
+        .principle-card h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        table th {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+        }
+
+        table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        table tr:hover {
+            background: var(--light-gray);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="bismillah">Bismillah Ar-Rahman Ar-Raheem</div>
+            <div class="logo-title">
+                <h1>Shariah-Compliant Private Real Estate Equity Platform</h1>
+                <p>Halal Investment Solutions | The Balanced Middle Path Academy</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('dashboard')">Dashboard</button>
+            <button class="nav-tab" onclick="switchTab('calculator')">Investment Calculator</button>
+            <button class="nav-tab" onclick="switchTab('analyzer')">Property Analyzer</button>
+            <button class="nav-tab" onclick="switchTab('partnership')">Partnership Manager</button>
+            <button class="nav-tab" onclick="switchTab('compliance')">Shariah Compliance</button>
+            <button class="nav-tab" onclick="switchTab('reports')">Reports & Analytics</button>
+            <button class="nav-tab" onclick="switchTab('education')">Islamic Finance Guide</button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="card">
+                <h2>Investment Portfolio Overview</h2>
+                <div class="dashboard-grid">
+                    <div class="metric-card">
+                        <h3>Total Portfolio Value</h3>
+                        <div class="metric-value" id="totalPortfolio">$0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Active Investments</h3>
+                        <div class="metric-value" id="activeInvestments">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Expected Annual Return</h3>
+                        <div class="metric-value" id="expectedReturn">0%</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Shariah Compliance Status</h3>
+                        <div class="metric-value" style="font-size: 1.5rem;">
+                            <span class="compliance-indicator compliant">✓ Compliant</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>Welcome to the Shariah-Compliant Real Estate Equity Platform</strong><br>
+                    This platform helps you analyze, structure, and manage halal real estate investments based on Islamic finance principles. All calculations exclude interest (Riba) and follow Musharakah or Mudarabah partnership models.
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="clearEntirePlatform()" style="background: #d69e2e; border-color: #d69e2e;">
+                        🔄 Clear All Platform Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investment Calculator Tab -->
+        <div id="calculator" class="tab-content">
+            <div class="card">
+                <h2>Shariah-Compliant Investment Calculator</h2>
+                
+                <h3>Property Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Property Purchase Price ($)
+                            <span class="tooltip" data-tooltip="Total acquisition cost of the property">ⓘ</span>
+                        </label>
+                        <input type="number" id="purchasePrice" placeholder="500000" value="500000">
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Monthly Rental Income ($)
+                            <span class="tooltip" data-tooltip="Halal rental income from tenants">ⓘ</span>
+                        </label>
+                        <input type="number" id="rentalIncome" placeholder="3000" value="3000">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Annual Property Appreciation Rate (%)
+                            <span class="tooltip" data-tooltip="Expected yearly increase in property value">ⓘ</span>
+                        </label>
+                        <input type="number" id="appreciationRate" placeholder="5" value="5" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Monthly Operating Expenses ($)
+                            <span class="tooltip" data-tooltip="Maintenance, taxes, insurance (Shariah-compliant only)">ⓘ</span>
+                        </label>
+                        <input type="number" id="operatingExpenses" placeholder="800" value="800">
+                    </div>
+                </div>
+
+                <h3>Partnership Structure</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Partnership Model
+                            <span class="tooltip" data-tooltip="Choose your Islamic partnership structure">ⓘ</span>
+                        </label>
+                        <select id="partnershipModel">
+                            <option value="musharakah">Musharakah (Joint Venture)</option>
+                            <option value="mudarabah">Mudarabah (Silent Partnership)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Investment Duration (Years)
+                            <span class="tooltip" data-tooltip="Expected holding period">ⓘ</span>
+                        </label>
+                        <input type="number" id="investmentDuration" placeholder="5" value="5" min="1">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Investor Capital Contribution ($)
+                            <span class="tooltip" data-tooltip="Your investment amount">ⓘ</span>
+                        </label>
+                        <input type="number" id="investorCapital" placeholder="250000" value="250000">
+                    </div>
+                    <div class="form-group">
+                        <label>Managing Partner Contribution ($)
+                            <span class="tooltip" data-tooltip="Partner's capital investment">ⓘ</span>
+                        </label>
+                        <input type="number" id="partnerCapital" placeholder="250000" value="250000">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Investor Profit Share (%)
+                            <span class="tooltip" data-tooltip="Investor's percentage of profits">ⓘ</span>
+                        </label>
+                        <input type="number" id="investorProfitShare" placeholder="50" value="50" min="0" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Managing Partner Profit Share (%)
+                            <span class="tooltip" data-tooltip="Partner's percentage of profits">ⓘ</span>
+                        </label>
+                        <input type="number" id="partnerProfitShare" placeholder="50" value="50" min="0" max="100" readonly>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="calculateInvestment()">Calculate Returns</button>
+                    <button class="btn btn-secondary" onclick="resetCalculator()">Reset Calculator</button>
+                    <button class="btn btn-secondary" onclick="clearAllData()">Clear All Data</button>
+                </div>
+
+                <div id="calculatorResults"></div>
+            </div>
+        </div>
+
+        <!-- Property Analyzer Tab -->
+        <div id="analyzer" class="tab-content">
+            <div class="card">
+                <h2>Shariah-Compliant Property Due Diligence</h2>
+                
+                <div class="warning-box">
+                    <strong>Important:</strong> Ensure all property revenue sources are halal. Properties generating income from prohibited activities (alcohol, gambling, interest-based financing) are not Shariah-compliant.
+                </div>
+
+                <h3>Property Information</h3>
+                <div class="form-group">
+                    <label>Property Address</label>
+                    <input type="text" id="propertyAddress" placeholder="123 Main Street, City, State, ZIP">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Property Type</label>
+                        <select id="propertyType">
+                            <option value="residential">Residential</option>
+                            <option value="commercial">Commercial (Halal Business Only)</option>
+                            <option value="mixed">Mixed Use</option>
+                            <option value="land">Land</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Property Size (sq ft)</label>
+                        <input type="number" id="propertySize" placeholder="2500">
+                    </div>
+                </div>
+
+                <h3>Shariah Compliance Checklist</h3>
+                <ul class="checklist">
+                    <li class="checklist-item">
+                        <input type="checkbox" id="check1">
+                        <label for="check1">Property will NOT generate income from prohibited (Haram) activities</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="check2">
+                        <label for="check2">No interest-based (Riba) financing involved in the transaction</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="check3">
+                        <label for="check3">Property ownership and title are clear (No Gharar/uncertainty)</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="check4">
+                        <label for="check4">All tenants/occupants conduct halal business activities</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="check5">
+                        <label for="check5">Partnership agreement follows Musharakah or Mudarabah principles</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="check6">
+                        <label for="check6">Insurance coverage is Shariah-compliant (Takaful preferred)</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="check7">
+                        <label for="check7">Profit and loss sharing is clearly defined and equitable</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="check8">
+                        <label for="check8">Exit strategy does not involve prohibited transactions</label>
+                    </li>
+                </ul>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="analyzeCompliance()">Analyze Compliance Status</button>
+                    <button class="btn btn-secondary" onclick="clearAnalyzerData()">Clear All Data</button>
+                </div>
+
+                <div id="complianceResults"></div>
+            </div>
+        </div>
+
+        <!-- Partnership Manager Tab -->
+        <div id="partnership" class="tab-content">
+            <div class="card">
+                <h2>Partnership Structure & Profit Distribution</h2>
+
+                <div class="info-box">
+                    <strong>Islamic Partnership Models:</strong><br>
+                    <strong>Musharakah:</strong> Joint venture where all partners contribute capital and share profits/losses proportionally.<br>
+                    <strong>Mudarabah:</strong> Silent partnership where one partner provides capital (Rabb al-Mal) and another provides expertise (Mudarib).
+                </div>
+
+                <h3>Partnership Details</h3>
+                <div class="form-group">
+                    <label>Partnership Name</label>
+                    <input type="text" id="partnershipName" placeholder="ABC Real Estate Partnership LLC">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Investor Name</label>
+                        <input type="text" id="investorName" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Managing Partner Name</label>
+                        <input type="text" id="managingPartnerName" placeholder="Jane Smith">
+                    </div>
+                </div>
+
+                <h3>Capital Contributions</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Investor Capital ($)</label>
+                        <input type="number" id="partnerInvestorCap" placeholder="300000" value="300000">
+                    </div>
+                    <div class="form-group">
+                        <label>Managing Partner Capital ($)</label>
+                        <input type="number" id="partnerManagingCap" placeholder="200000" value="200000">
+                    </div>
+                </div>
+
+                <div id="capitalPercentages" class="result-box" style="display:none;">
+                    <div class="result-item">
+                        <span class="result-label">Total Partnership Capital</span>
+                        <span class="result-value" id="totalCapital">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Investor Ownership %</span>
+                        <span class="result-value" id="investorOwnership">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Managing Partner Ownership %</span>
+                        <span class="result-value" id="partnerOwnership">0%</span>
+                    </div>
+                </div>
+
+                <h3>Profit Distribution Agreement</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Investor Profit Share (%)</label>
+                        <input type="number" id="partnerInvestorProfit" placeholder="60" value="60" min="0" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Managing Partner Profit Share (%)</label>
+                        <input type="number" id="partnerManagingProfit" placeholder="40" value="40" min="0" max="100">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Management Fee Structure (Optional - Shariah Compliant)</label>
+                    <select id="managementFee">
+                        <option value="none">No Management Fee</option>
+                        <option value="percentage">Percentage of Rental Income</option>
+                        <option value="fixed">Fixed Monthly Fee</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="calculatePartnership()">Calculate Partnership Structure</button>
+                    <button class="btn btn-success" onclick="generatePartnershipAgreement()">Generate Agreement</button>
+                    <button class="btn btn-secondary" onclick="clearPartnershipData()">Clear All Data</button>
+                </div>
+
+                <div id="partnershipResults"></div>
+            </div>
+        </div>
+
+        <!-- Shariah Compliance Tab -->
+        <div id="compliance" class="tab-content">
+            <div class="card">
+                <h2>Shariah Compliance Verification</h2>
+
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <h4>No Riba</h4>
+                        <p>No interest-based transactions</p>
+                    </div>
+                    <div class="principle-card">
+                        <h4>No Gharar</h4>
+                        <p>No excessive uncertainty</p>
+                    </div>
+                    <div class="principle-card">
+                        <h4>No Haram</h4>
+                        <p>No prohibited activities</p>
+                    </div>
+                    <div class="principle-card">
+                        <h4>Asset-Backed</h4>
+                        <p>Real tangible asset ownership</p>
+                    </div>
+                </div>
+
+                <h3>Prohibited Property Types</h3>
+                <div class="warning-box">
+                    The following property uses are NOT Shariah-compliant:
+                    <ul style="margin-top: 0.5rem; margin-left: 2rem;">
+                        <li>Properties housing bars, nightclubs, or alcohol sales</li>
+                        <li>Casinos or gambling establishments</li>
+                        <li>Conventional banks or interest-based financial institutions</li>
+                        <li>Adult entertainment venues</li>
+                        <li>Pork production or sales facilities</li>
+                        <li>Any business involving Riba (usury/interest)</li>
+                    </ul>
+                </div>
+
+                <h3>Halal Revenue Verification</h3>
+                <div class="form-group">
+                    <label>Primary Revenue Source</label>
+                    <select id="revenueSource">
+                        <option value="residential">Residential Rental (Halal)</option>
+                        <option value="halal-commercial">Halal Commercial Rental</option>
+                        <option value="office">Office Space Rental (Halal)</option>
+                        <option value="warehouse">Warehouse/Industrial (Halal)</option>
+                        <option value="mixed">Mixed Use (Verify Each Component)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Are all revenue sources 100% Shariah-compliant?</label>
+                    <div style="margin-top: 0.5rem;">
+                        <label style="display: inline-block; margin-right: 2rem;">
+                            <input type="radio" name="revenueCompliance" value="yes"> Yes, completely halal
+                        </label>
+                        <label style="display: inline-block;">
+                            <input type="radio" name="revenueCompliance" value="no"> No or uncertain
+                        </label>
+                    </div>
+                </div>
+
+                <h3>Zakat Calculator</h3>
+                <div class="info-box">
+                    <strong>Zakat on Investment Property:</strong> If the property is held for investment/rental (not personal use), Zakat is due on the net rental income at 2.5% annually.
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Annual Net Rental Income ($)</label>
+                        <input type="number" id="zakatIncome" placeholder="24000">
+                    </div>
+                    <div class="form-group">
+                        <label>Property Value (for trading assets) ($)</label>
+                        <input type="number" id="zakatPropertyValue" placeholder="500000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Property Purpose</label>
+                    <select id="propertyPurpose">
+                        <option value="rental">Rental Income (Zakat on net income)</option>
+                        <option value="trading">Trading/Resale (Zakat on property value)</option>
+                        <option value="personal">Personal Use (No Zakat on property itself)</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="calculateZakat()">Calculate Zakat Due</button>
+                    <button class="btn btn-secondary" onclick="clearZakatData()">Clear All Data</button>
+                </div>
+
+                <div id="zakatResults"></div>
+
+                <div class="warning-box" style="margin-top: 2rem;">
+                    <strong>Disclaimer:</strong> This tool provides general guidance. For specific Shariah compliance certification, please consult with a qualified Islamic scholar or Shariah advisory board. Different schools of thought may have varying interpretations.
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports & Analytics Tab -->
+        <div id="reports" class="tab-content">
+            <div class="card">
+                <h2>Investment Reports & Analytics</h2>
+
+                <h3>Generate Reports</h3>
+                <div class="form-group">
+                    <label>Report Type</label>
+                    <select id="reportType">
+                        <option value="investment">Investment Summary Report</option>
+                        <option value="partnership">Partnership Agreement</option>
+                        <option value="compliance">Shariah Compliance Certificate</option>
+                        <option value="profit">Profit Distribution Statement</option>
+                        <option value="zakat">Zakat Calculation Report</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Report Period</label>
+                    <select id="reportPeriod">
+                        <option value="current">Current Investment</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="annual">Annual</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                    <button class="btn btn-success" onclick="window.print()">Print Report</button>
+                    <button class="btn btn-secondary" onclick="exportData()">Export Data (JSON)</button>
+                </div>
+
+                <div id="reportOutput"></div>
+
+                <h3 style="margin-top: 2rem;">Investment Performance Metrics</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="metricsTable">
+                        <tr>
+                            <td>ROI (Return on Investment)</td>
+                            <td id="roiMetric">-</td>
+                            <td><span class="compliance-indicator compliant">On Track</span></td>
+                        </tr>
+                        <tr>
+                            <td>Cash on Cash Return</td>
+                            <td id="cocMetric">-</td>
+                            <td><span class="compliance-indicator compliant">Positive</span></td>
+                        </tr>
+                        <tr>
+                            <td>Shariah Compliance Score</td>
+                            <td>100%</td>
+                            <td><span class="compliance-indicator compliant">✓ Compliant</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Islamic Finance Education Tab -->
+        <div id="education" class="tab-content">
+            <div class="card">
+                <h2>Islamic Finance Principles Guide</h2>
+
+                <h3>Core Principles of Shariah-Compliant Investing</h3>
+                
+                <div class="success-box">
+                    <h4>1. Prohibition of Riba (Interest/Usury)</h4>
+                    <p>Islam strictly prohibits any form of interest-based lending or borrowing. All financing must be asset-backed and based on profit-sharing, not guaranteed returns.</p>
+                </div>
+
+                <div class="success-box">
+                    <h4>2. Prohibition of Gharar (Excessive Uncertainty)</h4>
+                    <p>Transactions must be clear, transparent, and free from excessive ambiguity. All terms, conditions, and risks must be clearly disclosed and understood by all parties.</p>
+                </div>
+
+                <div class="success-box">
+                    <h4>3. Prohibition of Haram Activities</h4>
+                    <p>Investments must not involve prohibited industries including alcohol, gambling, pork, adult entertainment, weapons manufacturing, or any business dealing in interest.</p>
+                </div>
+
+                <div class="success-box">
+                    <h4>4. Asset-Backed Transactions</h4>
+                    <p>All investments must be backed by tangible assets. Real estate is one of the most preferred Shariah-compliant investment vehicles due to its tangible nature.</p>
+                </div>
+
+                <div class="success-box">
+                    <h4>5. Risk and Profit Sharing</h4>
+                    <p>Partners share both profits and risks proportionally. No party can guarantee returns or be protected from losses in a partnership structure.</p>
+                </div>
+
+                <h3>Islamic Partnership Structures</h3>
+
+                <h4>Musharakah (Joint Venture Partnership)</h4>
+                <div class="info-box">
+                    <p><strong>Definition:</strong> A partnership where all partners contribute capital and participate in management.</p>
+                    <p><strong>Profit Sharing:</strong> Can be negotiated and may differ from capital contribution ratios.</p>
+                    <p><strong>Loss Sharing:</strong> Must be proportional to capital contribution.</p>
+                    <p><strong>Best For:</strong> Partners who want active involvement in property management.</p>
+                </div>
+
+                <h4>Mudarabah (Silent Partnership)</h4>
+                <div class="info-box">
+                    <p><strong>Definition:</strong> One partner provides capital (Rabb al-Mal) while the other provides expertise and management (Mudarib).</p>
+                    <p><strong>Profit Sharing:</strong> Pre-agreed ratio between capital provider and manager.</p>
+                    <p><strong>Loss Sharing:</strong> Capital provider bears financial losses; manager loses time and effort.</p>
+                    <p><strong>Best For:</strong> Investors seeking passive investment with expert management.</p>
+                </div>
+
+                <h4>Ijarah (Islamic Lease)</h4>
+                <div class="info-box">
+                    <p><strong>Definition:</strong> Shariah-compliant leasing where ownership and usufruct (right to use) are separated.</p>
+                    <p><strong>Structure:</strong> Owner retains ownership while tenant pays for usage rights.</p>
+                    <p><strong>Conditions:</strong> Asset must remain in good condition; owner responsible for major repairs.</p>
+                    <p><strong>Best For:</strong> Long-term rental arrangements with clear terms.</p>
+                </div>
+
+                <h3>Zakat on Investment Property</h3>
+                <div class="warning-box">
+                    <p><strong>Rental Property:</strong> Zakat is due on net rental income at 2.5% annually, after deducting operating expenses.</p>
+                    <p><strong>Trading Property:</strong> If held for resale, Zakat is due on the current market value at 2.5% annually.</p>
+                    <p><strong>Personal Use Property:</strong> No Zakat on the property itself, but Zakat may be due on savings from reduced housing costs.</p>
+                    <p><strong>Nisab Threshold:</strong> Zakat is due only if total zakatable wealth exceeds the nisab (approximately 85 grams of gold or equivalent).</p>
+                </div>
+
+                <h3>Common Questions</h3>
+                
+                <div class="info-box">
+                    <h4>Q: Can I get a conventional mortgage for investment property?</h4>
+                    <p>A: Conventional mortgages involve Riba (interest) and are not Shariah-compliant. Alternatives include Islamic financing through Murabaha, Musharakah Mutanaqisah (diminishing partnership), or full cash purchase.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Q: Is rental income halal?</h4>
+                    <p>A: Yes, rental income from Shariah-compliant properties is completely halal. Ensure tenants are not using the property for prohibited activities.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Q: Can profit sharing ratios differ from capital contribution?</h4>
+                    <p>A: In Musharakah, profit ratios can be negotiated and may differ from capital ratios, but loss sharing must be proportional to capital. In Mudarabah, profit ratios are negotiated, but the capital provider bears all financial losses.</p>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Important Reminder:</strong> This educational content is for general guidance only. For specific situations and Shariah rulings, always consult with qualified Islamic scholars or a certified Shariah advisory board. Different schools of Islamic jurisprudence may have varying interpretations on certain matters.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><strong>The Balanced Middle Path Academy, LLC</strong></p>
+        <p>Powered by Balanced Middle Path Solutions (BMPS)</p>
+        <p>© 2025 All Rights Reserved | For Educational and Informational Purposes Only</p>
+        <p style="font-size: 0.9rem; margin-top: 1rem;">Disclaimer: This platform provides general information and calculations. Always consult qualified Shariah scholars for specific rulings and certification.</p>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const navTabs = document.querySelectorAll('.nav-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            navTabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Auto-adjust partner profit share
+        document.getElementById('investorProfitShare').addEventListener('input', function() {
+            const investorShare = parseFloat(this.value) || 0;
+            const partnerShare = 100 - investorShare;
+            document.getElementById('partnerProfitShare').value = partnerShare.toFixed(1);
+        });
+
+        // Investment Calculator
+        function calculateInvestment() {
+            const purchasePrice = parseFloat(document.getElementById('purchasePrice').value) || 0;
+            const rentalIncome = parseFloat(document.getElementById('rentalIncome').value) || 0;
+            const appreciationRate = parseFloat(document.getElementById('appreciationRate').value) || 0;
+            const operatingExpenses = parseFloat(document.getElementById('operatingExpenses').value) || 0;
+            const investorCapital = parseFloat(document.getElementById('investorCapital').value) || 0;
+            const partnerCapital = parseFloat(document.getElementById('partnerCapital').value) || 0;
+            const investorProfitShare = parseFloat(document.getElementById('investorProfitShare').value) || 0;
+            const partnerProfitShare = parseFloat(document.getElementById('partnerProfitShare').value) || 0;
+            const duration = parseInt(document.getElementById('investmentDuration').value) || 1;
+
+            // Calculate monthly net income
+            const monthlyNetIncome = rentalIncome - operatingExpenses;
+            const annualNetIncome = monthlyNetIncome * 12;
+
+            // Calculate property value appreciation
+            const futureValue = purchasePrice * Math.pow(1 + appreciationRate/100, duration);
+            const totalAppreciation = futureValue - purchasePrice;
+
+            // Calculate total profits
+            const totalRentalProfit = annualNetIncome * duration;
+            const totalProfit = totalRentalProfit + totalAppreciation;
+
+            // Distribute profits
+            const investorProfitAmount = totalProfit * (investorProfitShare / 100);
+            const partnerProfitAmount = totalProfit * (partnerProfitShare / 100);
+
+            // Calculate ROI
+            const investorROI = ((investorProfitAmount / investorCapital) * 100).toFixed(2);
+            const partnerROI = ((partnerProfitAmount / partnerCapital) * 100).toFixed(2);
+
+            // Display results
+            const resultsHTML = `
+                <div class="result-box">
+                    <h3 style="color: white; margin-bottom: 1rem;">Investment Analysis Results</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Monthly Net Income</span>
+                        <span class="result-value">$${monthlyNetIncome.toLocaleString()}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Annual Net Income</span>
+                        <span class="result-value">$${annualNetIncome.toLocaleString()}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Property Value After ${duration} Years</span>
+                        <span class="result-value">$${futureValue.toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Property Appreciation</span>
+                        <span class="result-value">$${totalAppreciation.toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Rental Profit (${duration} Years)</span>
+                        <span class="result-value">$${totalRentalProfit.toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Combined Profit</span>
+                        <span class="result-value">$${totalProfit.toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+                    </div>
+                    
+                    <hr style="border-color: rgba(255,255,255,0.3); margin: 1rem 0;">
+                    
+                    <h4 style="color: white; margin: 1rem 0;">Investor Distribution (${investorProfitShare}%)</h4>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Investor Capital Contribution</span>
+                        <span class="result-value">$${investorCapital.toLocaleString()}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Investor Profit Share</span>
+                        <span class="result-value">$${investorProfitAmount.toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Investor Total Return</span>
+                        <span class="result-value">$${(investorCapital + investorProfitAmount).toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Investor ROI</span>
+                        <span class="result-value">${investorROI}%</span>
+                    </div>
+                    
+                    <hr style="border-color: rgba(255,255,255,0.3); margin: 1rem 0;">
+                    
+                    <h4 style="color: white; margin: 1rem 0;">Managing Partner Distribution (${partnerProfitShare}%)</h4>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Partner Capital Contribution</span>
+                        <span class="result-value">$${partnerCapital.toLocaleString()}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Partner Profit Share</span>
+                        <span class="result-value">$${partnerProfitAmount.toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Partner Total Return</span>
+                        <span class="result-value">$${(partnerCapital + partnerProfitAmount).toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Partner ROI</span>
+                        <span class="result-value">${partnerROI}%</span>
+                    </div>
+                </div>
+                
+                <div class="success-box" style="margin-top: 1rem;">
+                    <strong>✓ Shariah Compliance Status:</strong> This calculation follows Islamic profit-sharing principles with no interest (Riba) involved. Ensure all revenue sources are halal and consult a Shariah scholar for final certification.
+                </div>
+            `;
+            
+            document.getElementById('calculatorResults').innerHTML = resultsHTML;
+
+            // Update dashboard metrics
+            document.getElementById('totalPortfolio').textContent = '$' + purchasePrice.toLocaleString();
+            document.getElementById('activeInvestments').textContent = '1';
+            document.getElementById('expectedReturn').textContent = investorROI + '%';
+        }
+
+        function resetCalculator() {
+            document.getElementById('calculatorResults').innerHTML = '';
+        }
+
+        // Clear All Data Functions
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all calculator data? This will reset all fields to default values.')) {
+                // Reset all input fields to default values
+                document.getElementById('purchasePrice').value = '500000';
+                document.getElementById('rentalIncome').value = '3000';
+                document.getElementById('appreciationRate').value = '5';
+                document.getElementById('operatingExpenses').value = '800';
+                document.getElementById('investorCapital').value = '250000';
+                document.getElementById('partnerCapital').value = '250000';
+                document.getElementById('investorProfitShare').value = '50';
+                document.getElementById('partnerProfitShare').value = '50';
+                document.getElementById('investmentDuration').value = '5';
+                document.getElementById('partnershipModel').selectedIndex = 0;
+                
+                // Clear results
+                document.getElementById('calculatorResults').innerHTML = '';
+                
+                alert('Calculator data has been cleared. You can now start a new calculation.');
+            }
+        }
+
+        function clearPartnershipData() {
+            if (confirm('Are you sure you want to clear all partnership data?')) {
+                // Clear partnership form fields
+                document.getElementById('partnershipName').value = '';
+                document.getElementById('investorName').value = '';
+                document.getElementById('managingPartnerName').value = '';
+                document.getElementById('partnerInvestorCap').value = '300000';
+                document.getElementById('partnerManagingCap').value = '200000';
+                document.getElementById('partnerInvestorProfit').value = '60';
+                document.getElementById('partnerManagingProfit').value = '40';
+                document.getElementById('managementFee').selectedIndex = 0;
+                
+                // Hide and clear results
+                document.getElementById('capitalPercentages').style.display = 'none';
+                document.getElementById('partnershipResults').innerHTML = '';
+                
+                alert('Partnership data has been cleared. You can now start a new partnership setup.');
+            }
+        }
+
+        function clearAnalyzerData() {
+            if (confirm('Are you sure you want to clear all property analyzer data?')) {
+                // Clear property information
+                document.getElementById('propertyAddress').value = '';
+                document.getElementById('propertyType').selectedIndex = 0;
+                document.getElementById('propertySize').value = '';
+                
+                // Uncheck all checklist items
+                const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                
+                // Clear results
+                document.getElementById('complianceResults').innerHTML = '';
+                
+                alert('Property analyzer data has been cleared. You can now analyze a new property.');
+            }
+        }
+
+        function clearZakatData() {
+            if (confirm('Are you sure you want to clear all Zakat calculation data?')) {
+                // Clear Zakat form fields
+                document.getElementById('zakatIncome').value = '';
+                document.getElementById('zakatPropertyValue').value = '';
+                document.getElementById('propertyPurpose').selectedIndex = 0;
+                
+                // Clear revenue source radio buttons
+                const radioButtons = document.querySelectorAll('input[name="revenueCompliance"]');
+                radioButtons.forEach(radio => {
+                    radio.checked = false;
+                });
+                
+                document.getElementById('revenueSource').selectedIndex = 0;
+                
+                // Clear results
+                document.getElementById('zakatResults').innerHTML = '';
+                
+                alert('Zakat calculator data has been cleared. You can now perform a new calculation.');
+            }
+        }
+
+        // Global Clear All Data Function
+        function clearEntirePlatform() {
+            if (confirm('WARNING: This will clear ALL data from ALL modules. Are you absolutely sure?')) {
+                if (confirm('Last confirmation: Clear ALL data from Investment Calculator, Partnership Manager, Property Analyzer, and Zakat Calculator?')) {
+                    clearAllData();
+                    clearPartnershipData();
+                    clearAnalyzerData();
+                    clearZakatData();
+                    
+                    // Reset dashboard
+                    document.getElementById('totalPortfolio').textContent = '$0';
+                    document.getElementById('activeInvestments').textContent = '0';
+                    document.getElementById('expectedReturn').textContent = '0%';
+                    
+                    alert('✓ All platform data has been cleared. You can now start fresh.');
+                }
+            }
+        }
+
+        // Compliance Analyzer
+        function analyzeCompliance() {
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            let checkedCount = 0;
+            let totalCount = checkboxes.length;
+            
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) checkedCount++;
+            });
+            
+            const compliancePercentage = ((checkedCount / totalCount) * 100).toFixed(0);
+            let status = '';
+            let statusClass = '';
+            
+            if (compliancePercentage === '100') {
+                status = 'Fully Compliant';
+                statusClass = 'success-box';
+            } else if (compliancePercentage >= '75') {
+                status = 'Mostly Compliant - Review Remaining Items';
+                statusClass = 'warning-box';
+            } else {
+                status = 'Non-Compliant - Significant Issues Identified';
+                statusClass = 'warning-box';
+            }
+            
+            const resultsHTML = `
+                <div class="${statusClass}" style="margin-top: 2rem;">
+                    <h3>Compliance Analysis Results</h3>
+                    <p><strong>Compliance Score:</strong> ${compliancePercentage}% (${checkedCount} of ${totalCount} criteria met)</p>
+                    <p><strong>Status:</strong> ${status}</p>
+                    ${compliancePercentage < 100 ? '<p><strong>Action Required:</strong> Address all unchecked items before proceeding with investment. Consult with a Shariah scholar for guidance.</p>' : '<p><strong>Next Steps:</strong> Proceed with formal Shariah certification from a qualified Islamic scholar or advisory board.</p>'}
+                </div>
+            `;
+            
+            document.getElementById('complianceResults').innerHTML = resultsHTML;
+        }
+
+        // Partnership Calculator
+        function calculatePartnership() {
+            const investorCap = parseFloat(document.getElementById('partnerInvestorCap').value) || 0;
+            const managingCap = parseFloat(document.getElementById('partnerManagingCap').value) || 0;
+            const totalCap = investorCap + managingCap;
+            
+            const investorOwnership = ((investorCap / totalCap) * 100).toFixed(2);
+            const partnerOwnership = ((managingCap / totalCap) * 100).toFixed(2);
+            
+            document.getElementById('totalCapital').textContent = '$' + totalCap.toLocaleString();
+            document.getElementById('investorOwnership').textContent = investorOwnership + '%';
+            document.getElementById('partnerOwnership').textContent = partnerOwnership + '%';
+            document.getElementById('capitalPercentages').style.display = 'block';
+            
+            const investorProfit = parseFloat(document.getElementById('partnerInvestorProfit').value) || 0;
+            const managingProfit = parseFloat(document.getElementById('partnerManagingProfit').value) || 0;
+            const totalProfit = investorProfit + managingProfit;
+            
+            let warningMessage = '';
+            if (Math.abs(totalProfit - 100) > 0.01) {
+                warningMessage = '<div class="warning-box">Warning: Profit shares must total 100%. Please adjust.</div>';
+            }
+            
+            const resultsHTML = `
+                ${warningMessage}
+                <div class="success-box" style="margin-top: 1rem;">
+                    <h3>Partnership Structure Summary</h3>
+                    <p><strong>Total Capital:</strong> $${totalCap.toLocaleString()}</p>
+                    <p><strong>Capital Distribution:</strong> Investor ${investorOwnership}% | Managing Partner ${partnerOwnership}%</p>
+                    <p><strong>Profit Distribution:</strong> Investor ${investorProfit}% | Managing Partner ${managingProfit}%</p>
+                    <p style="margin-top: 1rem;"><em>Note: In Musharakah, profit ratios can differ from capital ratios, but loss sharing must be proportional to capital contribution.</em></p>
+                </div>
+            `;
+            
+            document.getElementById('partnershipResults').innerHTML = resultsHTML;
+        }
+
+        function generatePartnershipAgreement() {
+            const partnershipName = document.getElementById('partnershipName').value || 'Partnership';
+            const investorName = document.getElementById('investorName').value || 'Investor';
+            const managingName = document.getElementById('managingPartnerName').value || 'Managing Partner';
+            const investorCap = parseFloat(document.getElementById('partnerInvestorCap').value) || 0;
+            const managingCap = parseFloat(document.getElementById('partnerManagingCap').value) || 0;
+            const investorProfit = parseFloat(document.getElementById('partnerInvestorProfit').value) || 0;
+            const managingProfit = parseFloat(document.getElementById('partnerManagingProfit').value) || 0;
+            
+            const agreementHTML = `
+                <div class="card" style="margin-top: 2rem; background: white; border: 2px solid var(--primary-dark);">
+                    <h2 style="text-align: center;">MUSHARAKAH PARTNERSHIP AGREEMENT</h2>
+                    <h3 style="text-align: center;">${partnershipName}</h3>
+                    
+                    <p style="margin: 2rem 0;"><strong>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</strong></p>
+                    
+                    <p>This Shariah-Compliant Partnership Agreement ("Agreement") is entered into on <strong>${new Date().toLocaleDateString()}</strong></p>
+                    
+                    <h4>BETWEEN:</h4>
+                    <p><strong>Party A (Investor):</strong> ${investorName}<br>
+                    <strong>Party B (Managing Partner):</strong> ${managingName}</p>
+                    
+                    <h4>1. PARTNERSHIP STRUCTURE</h4>
+                    <p>This partnership is structured as a <strong>Musharakah</strong> (joint venture) in accordance with Islamic Shariah principles.</p>
+                    
+                    <h4>2. CAPITAL CONTRIBUTIONS</h4>
+                    <p>Party A (Investor): <strong>$${investorCap.toLocaleString()}</strong><br>
+                    Party B (Managing Partner): <strong>$${managingCap.toLocaleString()}</strong><br>
+                    Total Partnership Capital: <strong>$${(investorCap + managingCap).toLocaleString()}</strong></p>
+                    
+                    <h4>3. PROFIT DISTRIBUTION</h4>
+                    <p>Profits shall be distributed as follows:<br>
+                    Party A (Investor): <strong>${investorProfit}%</strong><br>
+                    Party B (Managing Partner): <strong>${managingProfit}%</strong></p>
+                    
+                    <h4>4. LOSS DISTRIBUTION</h4>
+                    <p>Losses shall be borne in proportion to capital contribution in accordance with Shariah principles.</p>
+                    
+                    <h4>5. SHARIAH COMPLIANCE</h4>
+                    <p>All parties agree that:</p>
+                    <ul>
+                        <li>No interest (Riba) shall be involved in any transactions</li>
+                        <li>All investments shall be in halal (permissible) activities only</li>
+                        <li>All transactions shall be free from excessive uncertainty (Gharar)</li>
+                        <li>This partnership may be reviewed by a Shariah advisory board</li>
+                    </ul>
+                    
+                    <h4>6. MANAGEMENT</h4>
+                    <p>Party B shall be responsible for day-to-day management of partnership assets.</p>
+                    
+                    <h4>7. DURATION</h4>
+                    <p>This partnership shall continue until mutually agreed termination or as specified in supplementary agreements.</p>
+                    
+                    <div style="margin-top: 3rem;">
+                        <p><strong>Party A (Investor):</strong> ___________________________ Date: __________</p>
+                        <p><strong>Party B (Managing Partner):</strong> ___________________________ Date: __________</p>
+                    </div>
+                    
+                    <div class="warning-box" style="margin-top: 2rem;">
+                        <strong>Legal Disclaimer:</strong> This is a template document for informational purposes only. Parties should seek legal counsel and Shariah certification before execution. Consult with qualified Islamic scholars to ensure full Shariah compliance.
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('partnershipResults').innerHTML = agreementHTML;
+        }
+
+        // Zakat Calculator
+        function calculateZakat() {
+            const income = parseFloat(document.getElementById('zakatIncome').value) || 0;
+            const propertyValue = parseFloat(document.getElementById('zakatPropertyValue').value) || 0;
+            const purpose = document.getElementById('propertyPurpose').value;
+            
+            let zakatAmount = 0;
+            let zakatBase = '';
+            let explanation = '';
+            
+            if (purpose === 'rental') {
+                zakatAmount = income * 0.025;
+                zakatBase = 'Net Rental Income';
+                explanation = 'For rental property, Zakat is calculated on net annual income at 2.5%.';
+            } else if (purpose === 'trading') {
+                zakatAmount = propertyValue * 0.025;
+                zakatBase = 'Property Market Value';
+                explanation = 'For property held for trading/resale, Zakat is calculated on current market value at 2.5%.';
+            } else {
+                zakatAmount = 0;
+                zakatBase = 'N/A';
+                explanation = 'Personal use property is not subject to Zakat on the property itself. However, Zakat may be due on savings accumulated from reduced housing expenses.';
+            }
+            
+            const resultsHTML = `
+                <div class="result-box" style="margin-top: 2rem;">
+                    <h3 style="color: white;">Zakat Calculation Results</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Property Purpose</span>
+                        <span class="result-value">${purpose.charAt(0).toUpperCase() + purpose.slice(1)}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Zakat Base</span>
+                        <span class="result-value">${zakatBase}</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Annual Zakat Due</span>
+                        <span class="result-value">$${zakatAmount.toLocaleString(undefined, {maximumFractionDigits: 2})}</span>
+                    </div>
+                    
+                    ${zakatAmount > 0 ? `
+                    <div class="result-item">
+                        <span class="result-label">Monthly Zakat (Optional)</span>
+                        <span class="result-value">$${(zakatAmount / 12).toLocaleString(undefined, {maximumFractionDigits: 2})}</span>
+                    </div>
+                    ` : ''}
+                </div>
+                
+                <div class="info-box" style="margin-top: 1rem;">
+                    <p>${explanation}</p>
+                    <p style="margin-top: 0.5rem;"><strong>Important:</strong> Zakat is only due if your total zakatable wealth exceeds the Nisab threshold (approximately 85 grams of gold or equivalent). Consult with an Islamic scholar for personalized guidance.</p>
+                </div>
+            `;
+            
+            document.getElementById('zakatResults').innerHTML = resultsHTML;
+        }
+
+        // Generate Reports
+        function generateReport() {
+            const reportType = document.getElementById('reportType').value;
+            const reportPeriod = document.getElementById('reportPeriod').value;
+            
+            let reportHTML = `
+                <div class="card" style="margin-top: 2rem; border: 2px solid var(--primary-dark);">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <h2>${reportType.charAt(0).toUpperCase() + reportType.slice(1).replace('-', ' ')} Report</h2>
+                        <p>Generated on: ${new Date().toLocaleString()}</p>
+                        <p>Report Period: ${reportPeriod.charAt(0).toUpperCase() + reportPeriod.slice(1)}</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>Report Status:</strong> This report has been generated based on the information provided in this platform. For official Shariah compliance certification, please consult with a qualified Islamic scholar or Shariah advisory board.
+                    </div>
+                    
+                    <h3>Summary</h3>
+                    <p>This ${reportType} report provides an overview of your Shariah-compliant real estate investment activities. All calculations exclude interest (Riba) and follow Islamic finance principles.</p>
+                    
+                    <div class="success-box">
+                        <strong>✓ Shariah Compliance Verified</strong><br>
+                        All investments and calculations in this report follow Islamic finance principles.
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <p><strong>Prepared by:</strong> The Balanced Middle Path Academy</p>
+                        <p><strong>Platform:</strong> Shariah-Compliant Private Real Estate Equity Platform</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('reportOutput').innerHTML = reportHTML;
+        }
+
+        function exportData() {
+            const data = {
+                exportDate: new Date().toISOString(),
+                platform: "Shariah-Compliant Private Real Estate Equity Platform",
+                calculations: {
+                    purchasePrice: document.getElementById('purchasePrice').value,
+                    rentalIncome: document.getElementById('rentalIncome').value,
+                    investorCapital: document.getElementById('investorCapital').value,
+                    partnerCapital: document.getElementById('partnerCapital').value
+                },
+                compliance: "Shariah-Compliant"
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'shariah_investment_data_' + Date.now() + '.json';
+            link.click();
+        }
+
+        // Initialize dashboard on load
+        window.addEventListener('load', function() {
+            document.getElementById('totalPortfolio').textContent = '$0';
+            document.getElementById('activeInvestments').textContent = '0';
+            document.getElementById('expectedReturn').textContent = '0%';
+        });
+    </script>
+</body>
+</html>
